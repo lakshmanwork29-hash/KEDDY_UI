@@ -1,0 +1,40 @@
+#!/bin/bash
+# ==============================================================================
+# HEADER - shared settings for the Safety (Keddy) 
+#          peripheral validation scripts.
+#
+# Every script does:   source HEADER
+# Keep this file in the SAME folder as the scripts and run them from that folder.
+# ==============================================================================
+
+PROJECT_NAME="KEDDY_PERIPHERALS_TEST"
+
+# Folder that contains this HEADER file (works under sudo, no $HOME needed).
+# Set WORKING_DIR in the environment first if you want a different location,
+# e.g.  sudo -E WORKING_DIR=/home/nvidia/tests ./peripheral_test.sh --usb
+HEADER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
+
+# Board layout:   <WORKING_DIR>/SCRIPTS/                  this file + all scripts
+#                 <WORKING_DIR>/LOGS/CURRENT_LOGS/        logs of the current run
+#                 <WORKING_DIR>/LOGS/<name>_LOGS.zip      zips made by get_logs.sh
+# If this file sits in a folder called SCRIPTS, the working dir is its parent;
+# otherwise (flat folder) it is the folder itself.
+if [ -z "$WORKING_DIR" ]; then
+    if [ "$(basename "$HEADER_DIR")" = "SCRIPTS" ]; then
+        WORKING_DIR="$(dirname "$HEADER_DIR")"
+    else
+        WORKING_DIR="$HEADER_DIR"
+    fi
+fi
+
+LOGS_DIR="${WORKING_DIR}/LOGS"
+LOG_DIR="${LOGS_DIR}/CURRENT_LOGS"  # one <script>.log per script
+FILE_DIR="${WORKING_DIR}/FILES"     # temporary test files (USB MD5 test)
+APP_DIR="${WORKING_DIR}/APPS"
+SCRIPT_DIR="${WORKING_DIR}/SCRIPTS"
+BIN_DIR="${WORKING_DIR}/BIN"
+
+# Create the folders the scripts write to, so log and test-file writes never fail
+mkdir -p "$LOG_DIR" "$FILE_DIR" 2>/dev/null
+
+export PROJECT_NAME WORKING_DIR LOGS_DIR LOG_DIR FILE_DIR APP_DIR SCRIPT_DIR BIN_DIR

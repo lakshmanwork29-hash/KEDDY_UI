@@ -1,0 +1,125 @@
+{
+  "baud_rate": 115200,
+  "script_dir": "$HOME/KEDDY_Peripherals_Test_Scripts/",
+  "login_user": "nvidia",
+  "login_password": "nvidia",
+  "sudo_password": "nvidia",
+  "prompt_answers": [
+    {
+      "pattern": "Select Board \\[1-2\\]",
+      "answer": "1"
+    },
+    {
+      "pattern": "Enter choice \\[1/2\\]",
+      "answer": "1"
+    }
+  ],
+  "tests": [
+    {
+      "id": "usb",
+      "name": "USB",
+      "command": "sudo -E ./peripheral_test.sh --usb",
+      "timeout": 90,
+      "short": "USB"
+    },
+    {
+      "id": "ssd",
+      "name": "SSD",
+      "command": "sudo -E ./peripheral_test.sh --ssd",
+      "timeout": 90,
+      "short": "SSD"
+    },
+    {
+      "id": "ufs",
+      "name": "UFS (wipes UFS module)",
+      "command": "sudo -E ./peripheral_test.sh --ufs",
+      "timeout": 180,
+      "short": "UFS"
+    },
+    {
+      "id": "gpio",
+      "name": "GPIO",
+      "command": "sudo -E ./peripheral_test.sh --gpio",
+      "timeout": 90,
+      "short": "GPIO"
+    },
+    {
+      "id": "lidar",
+      "name": "LiDAR",
+      "command": "sudo -E ./peripheral_test.sh --lidar",
+      "timeout": 240,
+      "short": "LiDAR"
+    },
+    {
+      "id": "hdmi",
+      "name": "HDMI (visual check)",
+      "command": "sudo -E ./peripheral_test.sh --hdmi",
+      "cleanup": "sudo -E ./peripheral_test.sh --hdmi-off",
+      "timeout": 60,
+      "confirm": "Do you see the colour-bar test pattern on the HDMI monitor?",
+      "short": "HDMI"
+    },
+    {
+      "id": "ethercat",
+      "name": "EtherCAT (needs Kion demo)",
+      "command": "sudo -E ./peripheral_test.sh --ethercat",
+      "timeout": 300,
+      "short": "EtherCAT",
+      "kion": "ethercat"
+    },
+    {
+      "id": "10g",
+      "name": "10G Ethernet (Keddy server / Kion client)",
+      "command": "sudo -E ./peripheral_test.sh --10g",
+      "client_command": "sudo -E ./peripheral_test.sh --10g",
+      "timeout": 150,
+      "short": "10G",
+      "kion": "10g"
+    }
+  ],
+  "get_logs_command": "sudo -E ./get_logs.sh",
+  "get_logs_timeout": 180,
+  "require_keddy_serial": false,
+  "log_save_dir": "",
+  "operator_prompts": [
+    {
+      "pattern": "Press Enter once the cable is connected"
+    }
+  ],
+  "boost_command": "sudo -E ./peripheral_test.sh --boost",
+  "boost_timeout": 40,
+  "kion": {
+    "script_dir": "$HOME/KEDDY_Peripherals_Test_Scripts/",
+    "login_user": "nvidia",
+    "login_password": "nvidia",
+    "sudo_password": "nvidia",
+    "prompt_answers": [
+      {
+        "pattern": "Select Board \\[1-2\\]",
+        "answer": "2"
+      },
+      {
+        "pattern": "Enter choice \\[1/2\\]",
+        "answer": "2"
+      }
+    ],
+    "demo_command": "sudo ./demo",
+    "demo_wait": 5,
+    "demo_timeout": 900,
+    "boost_command": "sudo ./agx-performance-tuning.sh",
+    "boost_done_pattern": "performance tuning complete"
+  },
+  "smcu": {
+    "baud_rate": 115200,
+    "line_ending": "\r",
+    "high_command": "high",
+    "low_command": "low",
+    "edge_timeout": 5,
+    "rise_pattern": "DIN([1-5])(?::\\s*edge detected,\\s*LOW\\s*->\\s*HIGH|\\s+L->H)",
+    "fall_pattern": "DIN([1-5])(?::\\s*edge detected,\\s*HIGH\\s*->\\s*LOW|\\s+H->L)",
+    "estop_pattern": "ESTOP_IN([12]):\\s*edge detected,\\s*LOW\\s*->\\s*HIGH",
+    "estop_timeout": 60,
+    "popup": "Connect pin to ground",
+    "shutdown_question": "Did the board shut down?"
+  }
+}
